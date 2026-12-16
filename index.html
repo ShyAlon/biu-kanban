@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BIU M.Sc. Chemistry — Academic Kanban Board</title>
+  <title>BIU M.Sc. Chemistry — Academic Board</title>
+  <!-- Bar-Ilan University Inline SVG Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23006838'/%3E%3Cpath d='M32 10c-4.5 6.8-7 11.4-7 15.8 0 4.2 3.1 7.2 7 7.2s7-3 7-7.2c0-4.4-2.5-9-7-15.8zm0 19.5c-2 0-3.5-1.5-3.5-3.6 0-2.1 1.2-4.6 3.5-8.2 2.3 3.6 3.5 6.1 3.5 8.2 0 2.1-1.5 3.6-3.5 3.6z' fill='%23ffffff'/%3E%3Cpath d='M15 35c5.8 0 11.5 1.8 17 5.2 5.5-3.4 11.2-5.2 17-5.2v14.5c-5.8 0-11.5 1.7-17 5-5.5-3.3-11.2-5-17-5V35z' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linejoin='round'/%3E%3Cline x1='32' y1='40.2' x2='32' y2='54.5' stroke='%23ffffff' stroke-width='2.6'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23006838'/%3E%3Cpath d='M32 10c-4.5 6.8-7 11.4-7 15.8 0 4.2 3.1 7.2 7 7.2s7-3 7-7.2c0-4.4-2.5-9-7-15.8zm0 19.5c-2 0-3.5-1.5-3.5-3.6 0-2.1 1.2-4.6 3.5-8.2 2.3 3.6 3.5 6.1 3.5 8.2 0 2.1-1.5 3.6-3.5 3.6z' fill='%23ffffff'/%3E%3Cpath d='M15 35c5.8 0 11.5 1.8 17 5.2 5.5-3.4 11.2-5.2 17-5.2v14.5c-5.8 0-11.5 1.7-17 5-5.5-3.3-11.2-5-17-5V35z' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linejoin='round'/%3E%3Cline x1='32' y1='40.2' x2='32' y2='54.5' stroke='%23ffffff' stroke-width='2.6'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,10 +20,10 @@
           },
           colors: {
             biu: {
-              navy: '#0f294a',
-              blue: '#1d4ed8',
-              gold: '#d97706',
-              light: '#f1f5f9',
+              green: '#006838',
+              dark: '#004d29',
+              light: '#e6f2ec',
+              gold: '#c59b27',
             }
           }
         }
@@ -62,9 +65,9 @@
       transform: scale(0.98);
     }
     .column-dropzone.drag-over {
-      background-color: rgba(29, 78, 216, 0.06);
-      border-color: #3b82f6;
-      box-shadow: inset 0 0 0 2px rgba(59, 130, 246, 0.25);
+      background-color: rgba(0, 104, 56, 0.06);
+      border-color: #006838;
+      box-shadow: inset 0 0 0 2px rgba(0, 104, 56, 0.25);
     }
   </style>
 </head>
@@ -73,37 +76,84 @@
   <!-- Top Navigation & Controls Bar -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3.5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <!-- Brand & Student Header -->
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-900 to-blue-700 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
-              🧪
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <!-- Brand, BIU Emblem & Renameable Board Title -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <!-- Official Bar-Ilan University Emblem App Icon -->
+            <div
+              class="w-11 h-11 rounded-xl bg-[#006838] text-white flex flex-col items-center justify-center shadow-sm shrink-0 border border-[#004d29] select-none"
+              title="Bar-Ilan University (אוניברסיטת בר-אילן)"
+            >
+              <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Bar-Ilan University Emblem">
+                <!-- Torch Flame -->
+                <path d="M32 6C27.2 13.2 24.5 18 24.5 22.8C24.5 27.3 27.8 30.5 32 30.5C36.2 30.5 39.5 27.3 39.5 22.8C39.5 18 36.8 13.2 32 6Z" fill="white"/>
+                <path d="M32 14.5C29.7 18.2 28.4 20.8 28.4 23C28.4 25.1 30 26.7 32 26.7C34 26.7 35.6 25.1 35.6 23C35.6 20.8 34.3 18.2 32 14.5Z" fill="#006838"/>
+                <!-- Open Book of Knowledge -->
+                <path d="M13 33C19.2 33 25.5 34.9 32 38.6C38.5 34.9 44.8 33 51 33V48.5C44.8 48.5 38.5 50.3 32 54C25.5 50.3 19.2 48.5 13 48.5V33Z" stroke="white" stroke-width="3.2" stroke-linejoin="round"/>
+                <line x1="32" y1="38.6" x2="32" y2="54" stroke="white" stroke-width="2.8"/>
+                <path d="M18 39.5C22.2 39.8 26.2 40.9 29 42.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M46 39.5C41.8 39.8 37.8 40.9 35 42.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
             </div>
-            <div>
+
+            <div class="min-w-0">
+              <!-- Inline Editable Board Title -->
               <div class="flex items-center gap-2 flex-wrap">
-                <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Academic Task Board</h1>
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-800 border border-blue-200">
-                  Bar-Ilan University • M.Sc. Chemistry
+                <div id="boardTitleDisplayWrapper" class="group flex items-center gap-1.5 min-w-0">
+                  <h1
+                    id="boardTitleHeading"
+                    onclick="startEditingBoardTitle()"
+                    title="Click to rename board"
+                    class="text-base sm:text-xl font-bold text-slate-900 tracking-tight truncate cursor-pointer hover:text-[#006838] transition"
+                  >
+                    BIU M.Sc. Chemistry — Academic Board
+                  </h1>
+                  <button
+                    type="button"
+                    onclick="startEditingBoardTitle()"
+                    title="Rename board"
+                    class="p-1 rounded-lg text-slate-400 opacity-70 group-hover:opacity-100 hover:text-[#006838] hover:bg-emerald-50 transition cursor-pointer shrink-0"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 112.828 2.828L11.828 15.828a2 2 0 01-1.414.586H8v-2.414a2 2 0 01.586-1.414z"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Hidden Input when Renaming -->
+                <div id="boardTitleEditWrapper" class="hidden items-center gap-1.5">
+                  <input
+                    id="boardTitleInput"
+                    type="text"
+                    maxlength="80"
+                    onkeydown="handleBoardTitleKeydown(event)"
+                    onblur="commitBoardTitle()"
+                    class="px-2.5 py-1 text-base sm:text-lg font-bold text-slate-900 bg-white border-2 border-[#006838] rounded-xl focus:outline-none shadow-xs w-64 sm:w-80"
+                  />
+                </div>
+
+                <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#e6f2ec] text-[#006838] border border-[#006838]/20">
+                  Bar-Ilan University
                 </span>
               </div>
               <p class="text-xs text-slate-500 mt-0.5">
-                Student: <span class="font-medium text-slate-700">Shy Alon</span> • Offline Auto-Saved Workspace
+                Student: <span class="font-medium text-slate-700">Shy Alon</span> • M.Sc. Chemistry • Offline Auto-Saved
               </p>
             </div>
           </div>
 
-          <!-- Primary Add Button (Visible on Mobile Top-Right) -->
-          <button onclick="openTaskModal()" class="lg:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition cursor-pointer">
+          <!-- Primary Add Button (Visible on Mobile/Tablet Top-Right) -->
+          <button onclick="openTaskModal()" class="xl:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#006838] hover:bg-[#004d29] text-white text-sm font-medium shadow-sm transition cursor-pointer shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
             <span>Add</span>
           </button>
         </div>
 
-        <!-- Filter, Search & Action Buttons -->
+        <!-- Filter, Search, Manage Courses & Action Buttons -->
         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <!-- Search Input -->
-          <div class="relative flex-1 sm:flex-initial sm:w-52">
+          <div class="relative flex-1 sm:flex-initial sm:w-48">
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
             </svg>
@@ -112,7 +162,7 @@
               type="text"
               placeholder="Search tasks or notes..."
               oninput="renderBoard()"
-              class="w-full pl-9 pr-3 py-1.5 text-sm bg-slate-100/80 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition"
+              class="w-full pl-9 pr-3 py-1.5 text-sm bg-slate-100/80 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#006838]/30 focus:border-[#006838] transition"
             />
           </div>
 
@@ -120,22 +170,46 @@
           <select
             id="courseFilter"
             onchange="renderBoard()"
-            class="px-3 py-1.5 text-sm bg-white border border-slate-200 rounded-xl text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 cursor-pointer"
+            class="px-3 py-1.5 text-sm bg-white border border-slate-200 rounded-xl text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-[#006838]/30 focus:border-[#006838] cursor-pointer max-w-[210px]"
           >
-            <option value="ALL">All Courses & Items</option>
+            <option value="ALL">All Courses</option>
           </select>
 
           <!-- Priority Filter Dropdown -->
           <select
             id="priorityFilter"
             onchange="renderBoard()"
-            class="px-3 py-1.5 text-sm bg-white border border-slate-200 rounded-xl text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 cursor-pointer"
+            class="px-3 py-1.5 text-sm bg-white border border-slate-200 rounded-xl text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-[#006838]/30 focus:border-[#006838] cursor-pointer"
           >
             <option value="ALL">All Priorities</option>
             <option value="High">High Priority</option>
             <option value="Medium">Medium Priority</option>
             <option value="Low">Low Priority</option>
           </select>
+
+          <!-- Sort Selector -->
+          <select
+            id="sortSelect"
+            onchange="renderBoard()"
+            title="Sort tasks within columns"
+            class="px-3 py-1.5 text-sm bg-white border border-slate-200 rounded-xl text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-[#006838]/30 focus:border-[#006838] cursor-pointer"
+          >
+            <option value="DEFAULT">Manual Order</option>
+            <option value="DUE_ASC">Sort: Earliest Due</option>
+            <option value="PRIORITY">Sort: Highest Priority</option>
+          </select>
+
+          <!-- Manage Courses Button -->
+          <button
+            onclick="openCoursesModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#e6f2ec] hover:bg-[#d2e8dc] text-[#006838] border border-[#006838]/25 text-sm font-semibold transition cursor-pointer"
+            title="Add, edit, or remove courses"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+            <span>Courses</span>
+          </button>
 
           <!-- Export / Import / Reset Dropdown Menu -->
           <div class="relative" id="dataMenuWrapper">
@@ -154,10 +228,10 @@
             <div id="dataMenuDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-40">
               <div class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Export Backup</div>
               <button onclick="exportJSON(); toggleDataMenu();" class="w-full text-left px-3.5 py-2 text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
-                <span class="text-blue-600 font-mono text-xs font-bold">{ }</span> Export as JSON
+                <span class="text-[#006838] font-mono text-xs font-bold">{ }</span> Export JSON (Tasks + Courses)
               </button>
               <button onclick="exportCSV(); toggleDataMenu();" class="w-full text-left px-3.5 py-2 text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
-                <span class="text-emerald-600 font-mono text-xs font-bold">CSV</span> Export as CSV (Excel)
+                <span class="text-emerald-600 font-mono text-xs font-bold">CSV</span> Export Spreadsheet
               </button>
               <div class="my-1 border-t border-slate-100"></div>
               <div class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Restore / Reset</div>
@@ -168,13 +242,13 @@
               </label>
               <button onclick="openResetConfirm(); toggleDataMenu();" class="w-full text-left px-3.5 py-2 text-sm text-rose-600 hover:bg-rose-50 flex items-center gap-2 cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                <span>Reset to Default Tasks</span>
+                <span>Reset Demo Data</span>
               </button>
             </div>
           </div>
 
           <!-- Desktop Add Task Button -->
-          <button onclick="openTaskModal()" class="hidden lg:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition cursor-pointer">
+          <button onclick="openTaskModal()" class="hidden xl:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#006838] hover:bg-[#004d29] text-white text-sm font-medium shadow-sm transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
             <span>New Task</span>
           </button>
@@ -187,9 +261,9 @@
           <!-- Populated dynamically -->
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-slate-400 hidden sm:inline">Drag cards between columns or use card arrows on mobile</span>
-          <span id="saveIndicator" class="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full font-medium">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Saved locally
+          <span class="text-slate-400 hidden md:inline">Click board title to rename • Drag cards or use arrows</span>
+          <span id="saveIndicator" class="inline-flex items-center gap-1 text-[#006838] bg-[#e6f2ec] border border-[#006838]/20 px-2.5 py-0.5 rounded-full font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#006838]"></span> Saved locally
           </span>
         </div>
       </div>
@@ -205,15 +279,15 @@
 
   <!-- Add / Edit Task Modal -->
   <div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-fadeIn">
-      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70 shrink-0">
         <h2 id="modalTitle" class="text-base font-bold text-slate-900">Add Academic Task</h2>
         <button onclick="closeTaskModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <form id="taskForm" onsubmit="saveTaskFromModal(event)" class="p-6 space-y-4">
+      <form id="taskForm" onsubmit="saveTaskFromModal(event)" class="p-6 space-y-4 overflow-y-auto">
         <input type="hidden" id="taskIdInput" />
 
         <div>
@@ -222,38 +296,37 @@
             id="taskTitleInput"
             type="text"
             required
-            placeholder="e.g., Homework 5: Chemical Kinetics"
-            class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            placeholder="e.g., Problem Set 1: Coordination Chemistry"
+            class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#006838]/30 focus:border-[#006838]"
           />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Course / Category *</label>
-            <input
-              id="taskCourseInput"
-              type="text"
-              list="courseSuggestions"
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Course *</label>
+              <button
+                type="button"
+                onclick="toggleInlineCourseCreator()"
+                class="text-xs font-semibold text-[#006838] hover:underline cursor-pointer"
+              >
+                + Add New Course
+              </button>
+            </div>
+            <select
+              id="taskCourseSelect"
               required
-              placeholder="e.g., General Chemistry B (878410307)"
-              class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
-            />
-            <datalist id="courseSuggestions">
-              <option value="General Chemistry B (878410307)"></option>
-              <option value="Introduction to Nuclear Energy (84313-01)"></option>
-              <option value="Materials Lab (Group 2)"></option>
-              <option value="Prof. Yitzhak Mastai's Course"></option>
-              <option value="General Chemistry A (84101-07)"></option>
-              <option value="Chemistry Department"></option>
-              <option value="Academic Lecture / Seminar"></option>
-            </datalist>
+              class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#006838]/30 focus:border-[#006838]"
+            >
+              <!-- Populated dynamically from courses array -->
+            </select>
           </div>
 
           <div>
             <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Column Status</label>
             <select
               id="taskStatusInput"
-              class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+              class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#006838]/30 focus:border-[#006838]"
             >
               <option value="To Do">To Do</option>
               <option value="In Progress">In Progress</option>
@@ -263,28 +336,80 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Due Date / Timing</label>
+        <!-- Inline Quick Course Creator inside Task Modal -->
+        <div id="inlineCourseCreator" class="hidden p-3.5 rounded-xl bg-[#e6f2ec]/60 border border-[#006838]/25 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#006838] uppercase tracking-wider">Quick Add Course</span>
+            <button type="button" onclick="toggleInlineCourseCreator(false)" class="text-xs text-slate-500 hover:text-slate-700 cursor-pointer">Close</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <input
-              id="taskDueInput"
+              id="inlineCourseName"
               type="text"
-              placeholder="e.g., Dec 21, 2026 00:00"
-              class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+              placeholder="Course Name (e.g. Organic Chem)"
+              class="sm:col-span-2 px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#006838]"
             />
+            <input
+              id="inlineCourseCode"
+              type="text"
+              placeholder="Code (e.g. 84201)"
+              class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#006838]"
+            />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5" id="inlineColorSwatches"></div>
+            <button
+              type="button"
+              onclick="saveInlineCourse()"
+              class="px-3 py-1.5 rounded-lg bg-[#006838] hover:bg-[#004d29] text-white text-xs font-semibold transition cursor-pointer"
+            >
+              Create & Select
+            </button>
+          </div>
+        </div>
+
+        <!-- Native Date & Optional Time Selector -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <div class="flex items-center justify-between mb-1">
+              <label for="taskDueDateInput" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Due Date</label>
+              <button
+                type="button"
+                onclick="clearDueDateInputs()"
+                class="text-xs text-slate-400 hover:text-rose-600 transition cursor-pointer"
+              >
+                Clear date
+              </button>
+            </div>
+            <div class="relative">
+              <input
+                id="taskDueDateInput"
+                type="date"
+                class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#006838]/30 focus:border-[#006838] cursor-pointer"
+              />
+            </div>
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Priority</label>
-            <select
-              id="taskPriorityInput"
-              class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
-            >
-              <option value="High">High</option>
-              <option value="Medium" selected>Medium</option>
-              <option value="Low">Low</option>
-            </select>
+            <label for="taskDueTimeInput" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Time (Optional)</label>
+            <input
+              id="taskDueTimeInput"
+              type="time"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#006838]/30 focus:border-[#006838] cursor-pointer"
+            />
           </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Priority</label>
+          <select
+            id="taskPriorityInput"
+            class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#006838]/30 focus:border-[#006838]"
+          >
+            <option value="High">High Priority</option>
+            <option value="Medium" selected>Medium Priority</option>
+            <option value="Low">Low Priority</option>
+          </select>
         </div>
 
         <div>
@@ -292,20 +417,93 @@
           <textarea
             id="taskDetailsInput"
             rows="3"
-            placeholder="Include submission links, room numbers, email instructions, or team notes..."
-            class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            placeholder="Include Lemida submission links, room numbers, email instructions, or team notes..."
+            class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#006838]/30 focus:border-[#006838]"
           ></textarea>
         </div>
 
-        <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100">
+        <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-slate-100">
           <button type="button" onclick="closeTaskModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition cursor-pointer">
             Cancel
           </button>
-          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer">
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-[#006838] hover:bg-[#004d29] text-white shadow-sm transition cursor-pointer">
             Save Task
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Manage Courses Modal -->
+  <div id="coursesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-[#e6f2ec] text-[#006838] flex items-center justify-center font-bold text-sm">📚</span>
+          <h2 class="text-base font-bold text-slate-900">Manage Courses</h2>
+        </div>
+        <button onclick="closeCoursesModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5">
+        <!-- Add / Edit Course Form -->
+        <form id="courseForm" onsubmit="saveCourseFromModal(event)" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <input type="hidden" id="editCourseIdInput" />
+          <div class="flex items-center justify-between">
+            <span id="courseFormTitle" class="text-xs font-bold uppercase tracking-wider text-[#006838]">Add New Course</span>
+            <button type="button" id="cancelEditCourseBtn" onclick="resetCourseForm()" class="hidden text-xs text-slate-500 hover:text-slate-700 cursor-pointer">Cancel edit</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="sm:col-span-2">
+              <input
+                id="courseNameInput"
+                type="text"
+                required
+                placeholder="Course Name (e.g., Quantum Chemistry)"
+                class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#006838]/30 focus:border-[#006838]"
+              />
+            </div>
+            <div>
+              <input
+                id="courseCodeInput"
+                type="text"
+                placeholder="Code (e.g., 84305-01)"
+                class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#006838]/30 focus:border-[#006838]"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium text-slate-600">Badge Color:</span>
+              <div id="modalColorSwatches" class="flex items-center gap-1.5"></div>
+            </div>
+            <button
+              type="submit"
+              id="saveCourseSubmitBtn"
+              class="px-4 py-1.5 rounded-xl bg-[#006838] hover:bg-[#004d29] text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+            >
+              + Add Course
+            </button>
+          </div>
+        </form>
+
+        <!-- Existing Courses List -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Active Courses (<span id="coursesCountLabel">0</span>)</h3>
+          <div id="coursesListContainer" class="space-y-2">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50/70 flex justify-end shrink-0">
+        <button onclick="closeCoursesModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer">
+          Done
+        </button>
+      </div>
     </div>
   </div>
 
@@ -337,17 +535,31 @@
 
   <script>
     // =========================================================================
-    // 1. INITIAL DATA: SHY ALON'S BAR-ILAN UNIVERSITY M.SC. CHEMISTRY TASKS
+    // 1. STORAGE KEYS, COLOR PALETTE & DEFAULT BIU DATA
     // =========================================================================
-    const STORAGE_KEY = 'biu_shy_alon_kanban_v1';
+    const STORAGE_KEY_V2 = 'biu_shy_alon_kanban_v2';
+    const LEGACY_STORAGE_KEY_V1 = 'biu_shy_alon_kanban_v1';
+    const DEFAULT_BOARD_TITLE = 'BIU M.Sc. Chemistry — Academic Board';
+
+    const COURSE_COLORS = [
+      { id: 'biu-green', label: 'BIU Green', badge: 'bg-[#e6f2ec] text-[#006838] border-[#006838]/25', dot: '#006838' },
+      { id: 'cyan', label: 'Cyan', badge: 'bg-cyan-50 text-cyan-800 border-cyan-200', dot: '#0891b2' },
+      { id: 'indigo', label: 'Indigo', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', dot: '#4338ca' },
+      { id: 'orange', label: 'Orange', badge: 'bg-orange-50 text-orange-800 border-orange-200', dot: '#c2410c' },
+      { id: 'teal', label: 'Teal', badge: 'bg-teal-50 text-teal-800 border-teal-200', dot: '#0f766e' },
+      { id: 'purple', label: 'Purple', badge: 'bg-purple-50 text-purple-700 border-purple-200', dot: '#7e22ce' },
+      { id: 'rose', label: 'Rose', badge: 'bg-rose-50 text-rose-700 border-rose-200', dot: '#be123c' },
+      { id: 'amber', label: 'Amber', badge: 'bg-amber-50 text-amber-800 border-amber-200', dot: '#b45309' },
+      { id: 'slate', label: 'Slate', badge: 'bg-slate-100 text-slate-700 border-slate-200', dot: '#475569' }
+    ];
 
     const COLUMNS = [
       {
         id: 'To Do',
         label: 'To Do',
-        accent: 'bg-blue-600',
-        badgeBg: 'bg-blue-50 text-blue-700 border-blue-200',
-        headerTint: 'border-t-4 border-t-blue-600'
+        accent: 'bg-[#006838]',
+        badgeBg: 'bg-[#e6f2ec] text-[#006838] border-[#006838]/25',
+        headerTint: 'border-t-4 border-t-[#006838]'
       },
       {
         id: 'In Progress',
@@ -372,131 +584,249 @@
       }
     ];
 
+    const DEFAULT_COURSES = [
+      { id: 'course-inorganic', name: 'Inorganic Chemistry', code: '84102-01', color: 'cyan' },
+      { id: 'course-genchem-b', name: 'General Chemistry B', code: '878410307', color: 'indigo' },
+      { id: 'course-nuclear', name: 'Intro to Nuclear Energy', code: '84313-01', color: 'orange' },
+      { id: 'course-matlab', name: 'Materials Lab', code: 'Group 2', color: 'teal' },
+      { id: 'course-solidstate', name: 'Solid State Chemistry (Mastai)', code: '878435401', color: 'purple' },
+      { id: 'course-nanomat', name: 'Nanomaterials for Energy (Senderowitz)', code: '878494301', color: 'rose' },
+      { id: 'course-genchem-a', name: 'General Chemistry A', code: '84101-07', color: 'biu-green' },
+      { id: 'course-dept', name: 'Department / General', code: 'BIU', color: 'slate' }
+    ];
+
     const DEFAULT_TASKS = [
       {
         id: 'task-1',
         status: 'To Do',
-        course: 'General Chemistry B (878410307)',
+        courseId: 'course-genchem-b',
         title: 'Homework 4: Thermodynamics (הגשת תרגיל בית 4 - תרמודינמיקה)',
-        due: 'Dec 21, 2026 00:00',
+        dueDate: '2026-12-21',
+        dueTime: '00:00',
         priority: 'High',
         details: 'Submit via Lemida (https://lemida.biu.ac.il/mod/assign/view.php?id=3342763).'
       },
       {
         id: 'task-2',
         status: 'In Progress',
-        course: 'Introduction to Nuclear Energy (84313-01)',
-        title: 'Poster Topic Approval & PDF Submission',
-        due: 'Dec 24, 2026',
+        courseId: 'course-nuclear',
+        title: 'Poster Topic Approval & Final PDF Submission',
+        dueDate: '2026-12-24',
+        dueTime: '',
         priority: 'High',
         details: 'Obtain topic approval from lecturers (Dr. Michal Brandis & Dr. Gregory Gershinsky), then email final poster PDF (90x70 cm, PDF only) to Chemistry.Office@biu.ac.il by Dec 24, 2026 for departmental printing.'
       },
       {
         id: 'task-3',
         status: 'To Do',
-        course: 'Introduction to Nuclear Energy (84313-01)',
-        title: 'Poster Presentation',
-        due: 'Jan 7, 2027 (08:00–10:00)',
+        courseId: 'course-nuclear',
+        title: 'Poster Presentation at Faculty Plaza',
+        dueDate: '2027-01-07',
+        dueTime: '08:00',
         priority: 'Medium',
-        details: 'Present final poster at the Faculty Plaza (רחבת הפקולטה).'
+        details: 'Present final poster at the Faculty Plaza (רחבת הפקולטה) between 08:00 and 10:00.'
       },
       {
         id: 'task-4',
         status: 'To Do',
-        course: 'Academic Lecture — Hanoch Senderowitz',
+        courseId: 'course-nanomat',
         title: 'Zoom Lecture — Hanoch Senderowitz',
-        due: 'Dec 17, 2026 (14:00)',
+        dueDate: '2026-12-17',
+        dueTime: '14:00',
         priority: 'Medium',
         details: 'Attend scheduled Zoom meeting (https://biu-ac-il.zoom.us/j/8767788811?omn=86097641786, Meeting ID: 876 778 8811).'
       },
       {
         id: 'task-5',
         status: 'Review / Decision',
-        course: 'Materials Lab (Group 2)',
+        courseId: 'course-matlab',
         title: 'Session 2 & 3 Follow-up Report Check',
-        due: 'Ongoing',
+        dueDate: '',
+        dueTime: '',
         priority: 'Medium',
         details: "Verify with team (Eran, Matan, Itzik) whether a follow-up lab report is needed using Amitay Ginsberg's SharePoint data, including averaging multiple fluorescence spectrum rows from the Session 2 CSV file."
       },
       {
         id: 'task-6',
         status: 'Review / Decision',
-        course: "Prof. Yitzhak Mastai's Course",
-        title: 'Moed B Decision',
-        due: 'Check Exams Dept',
+        courseId: 'course-solidstate',
+        title: 'Moed B Exam Decision',
+        dueDate: '',
+        dueTime: '',
         priority: 'Low',
-        details: 'Moed A grades were submitted Dec 15. Decide whether to take Moed B (best grade between Moed A and Moed B is kept).'
+        details: 'Moed A grades were submitted Dec 15. Decide whether to take Moed B (higher grade between Moed A and Moed B is kept).'
       },
       {
         id: 'task-7',
         status: 'Review / Decision',
-        course: 'Chemistry Department',
-        title: 'Chemistry Department Poster Conference (12.01.2027)',
-        due: 'Before Jan 12, 2027',
+        courseId: 'course-dept',
+        title: 'Chemistry Poster Conference Registration (12.01.2027)',
+        dueDate: '2027-01-12',
+        dueTime: '',
         priority: 'Low',
         details: 'Decide whether to register/participate via Chemistry Research Students form (https://forms.cloud.microsoft/r/nZSKCH6d3v).'
       },
       {
         id: 'task-8',
         status: 'Done',
-        course: 'General Chemistry B (878410307)',
-        title: 'Homework 1, 2 & 3',
-        due: 'Completed Dec 10–16, 2026',
+        courseId: 'course-genchem-b',
+        title: 'Homework 1, 2 & 3 (Equilibrium, Solubility & Thermochemistry)',
+        dueDate: '2026-12-16',
+        dueTime: '',
         priority: 'Low',
         details: 'Submitted Equilibrium (HW 1), Solubility & Sparingly Soluble Salts (HW 2), and Thermochemistry (HW 3) on Lemida.'
       },
       {
         id: 'task-9',
         status: 'Done',
-        course: 'Materials Lab (Group 2)',
+        courseId: 'course-matlab',
         title: 'Optical Isomers Crystallization Report',
-        due: 'Completed Nov 27, 2026',
+        dueDate: '2026-11-27',
+        dueTime: '',
         priority: 'Low',
         details: 'Submitted lab report on separation of optical isomers by crystallization methods.'
       },
       {
         id: 'task-10',
         status: 'Done',
-        course: 'General Chemistry A (84101-07)',
+        courseId: 'course-genchem-a',
         title: 'Final Grade Posted (100.00)',
-        due: 'Completed Dec 16, 2026',
+        dueDate: '2026-12-16',
+        dueTime: '',
         priority: 'Low',
         details: 'Final grade of 100.00 recorded by Exams Department.'
       }
     ];
 
     // =========================================================================
-    // 2. STATE & PERSISTENCE
+    // 2. APPLICATION STATE & MIGRATION
     // =========================================================================
+    let boardTitle = DEFAULT_BOARD_TITLE;
+    let courses = [];
     let tasks = [];
     let draggedTaskId = null;
+    let selectedModalCourseColor = 'cyan';
+    let selectedInlineCourseColor = 'cyan';
 
-    function loadTasks() {
+    function parseLegacyDateString(dueStr) {
+      if (!dueStr) return { dueDate: '', dueTime: '' };
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dueStr.trim())) {
+        return { dueDate: dueStr.trim(), dueTime: '' };
+      }
+      const dateMatch = dueStr.match(/([A-Za-z]{3,9}\s+\d{1,2},\s+\d{4})/);
+      const timeMatch = dueStr.match(/(\d{1,2}:\d{2})/);
+      let isoDate = '';
+      if (dateMatch) {
+        const d = new Date(dateMatch[1]);
+        if (!isNaN(d.getTime())) {
+          const yyyy = d.getFullYear();
+          const mm = String(d.getMonth() + 1).padStart(2, '0');
+          const dd = String(d.getDate()).padStart(2, '0');
+          isoDate = `${yyyy}-${mm}-${dd}`;
+        }
+      }
+      return {
+        dueDate: isoDate,
+        dueTime: timeMatch ? timeMatch[1].padStart(5, '0') : ''
+      };
+    }
+
+    function mapLegacyCourseToId(courseLabel, availableCourses) {
+      const lower = (courseLabel || '').toLowerCase();
+      if (lower.includes('inorganic')) return 'course-inorganic';
+      if (lower.includes('878410307') || lower.includes('chemistry b')) return 'course-genchem-b';
+      if (lower.includes('84313') || lower.includes('nuclear')) return 'course-nuclear';
+      if (lower.includes('materials lab')) return 'course-matlab';
+      if (lower.includes('mastai') || lower.includes('solid state')) return 'course-solidstate';
+      if (lower.includes('senderowitz') || lower.includes('nanomat')) return 'course-nanomat';
+      if (lower.includes('84101') || lower.includes('chemistry a')) return 'course-genchem-a';
+      if (lower.includes('department') || lower.includes('general')) return 'course-dept';
+
+      // Create a custom course if none matches
+      const existing = availableCourses.find(c => c.name.toLowerCase() === lower);
+      if (existing) return existing.id;
+
+      const newCourse = {
+        id: 'course-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        name: courseLabel || 'Department / General',
+        code: '',
+        color: 'slate'
+      };
+      availableCourses.push(newCourse);
+      return newCourse.id;
+    }
+
+    function loadAppState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            tasks = parsed;
+        const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
+        if (rawV2) {
+          const parsed = JSON.parse(rawV2);
+          boardTitle = parsed.boardTitle || DEFAULT_BOARD_TITLE;
+          courses = Array.isArray(parsed.courses) && parsed.courses.length > 0
+            ? parsed.courses
+            : JSON.parse(JSON.stringify(DEFAULT_COURSES));
+          tasks = Array.isArray(parsed.tasks) ? parsed.tasks : JSON.parse(JSON.stringify(DEFAULT_TASKS));
+
+          // Ensure Inorganic Chemistry exists even if older v2 snapshot was saved without it
+          if (!courses.some(c => c.id === 'course-inorganic' || c.name.toLowerCase().includes('inorganic chemistry'))) {
+            courses.unshift({ id: 'course-inorganic', name: 'Inorganic Chemistry', code: '84102-01', color: 'cyan' });
+          }
+          applyBoardTitleToUI();
+          return;
+        }
+
+        // Seamless migration from v1 storage if user already made edits
+        const rawV1 = localStorage.getItem(LEGACY_STORAGE_KEY_V1);
+        if (rawV1) {
+          const v1Tasks = JSON.parse(rawV1);
+          if (Array.isArray(v1Tasks) && v1Tasks.length > 0) {
+            courses = JSON.parse(JSON.stringify(DEFAULT_COURSES));
+            tasks = v1Tasks.map(t => {
+              const { dueDate, dueTime } = parseLegacyDateString(t.due || '');
+              const courseId = mapLegacyCourseToId(t.course || '', courses);
+              return {
+                id: t.id || 'task-' + Date.now() + '-' + Math.random(),
+                status: COLUMNS.some(c => c.id === t.status) ? t.status : 'To Do',
+                courseId,
+                title: t.title || 'Untitled Task',
+                dueDate,
+                dueTime,
+                priority: ['High', 'Medium', 'Low'].includes(t.priority) ? t.priority : 'Medium',
+                details: t.details || ''
+              };
+            });
+            boardTitle = DEFAULT_BOARD_TITLE;
+            applyBoardTitleToUI();
+            saveAppState(false);
             return;
           }
         }
       } catch (e) {
-        console.warn('Could not read localStorage, using defaults:', e);
+        console.warn('Storage read fallback:', e);
       }
+
+      boardTitle = DEFAULT_BOARD_TITLE;
+      courses = JSON.parse(JSON.stringify(DEFAULT_COURSES));
       tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
-      saveTasks(false);
+      applyBoardTitleToUI();
+      saveAppState(false);
     }
 
-    function saveTasks(showPulse = true) {
+    function saveAppState(showPulse = true) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        const payload = {
+          boardTitle,
+          courses,
+          tasks,
+          updatedAt: new Date().toISOString()
+        };
+        localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(payload));
         if (showPulse) {
           const indicator = document.getElementById('saveIndicator');
           if (indicator) {
-            indicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> Saved`;
+            indicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#006838] animate-ping"></span> Saved`;
             setTimeout(() => {
-              indicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Saved locally`;
+              indicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#006838]"></span> Saved locally`;
             }, 900);
           }
         }
@@ -506,71 +836,153 @@
     }
 
     // =========================================================================
-    // 3. DUE-DATE URGENCY & LINK PARSING HELPERS
+    // 3. INLINE BOARD RENAMING
     // =========================================================================
-    function getUrgencyBadge(dueStr, status) {
-      if (status === 'Done' || /^completed/i.test(dueStr.trim())) {
+    function applyBoardTitleToUI() {
+      const heading = document.getElementById('boardTitleHeading');
+      if (heading) heading.textContent = boardTitle;
+      document.title = boardTitle;
+    }
+
+    function startEditingBoardTitle() {
+      const displayWrap = document.getElementById('boardTitleDisplayWrapper');
+      const editWrap = document.getElementById('boardTitleEditWrapper');
+      const input = document.getElementById('boardTitleInput');
+
+      displayWrap.classList.add('hidden');
+      editWrap.classList.remove('hidden');
+      editWrap.classList.add('flex');
+
+      input.value = boardTitle;
+      input.focus();
+      input.select();
+    }
+
+    function cancelEditingBoardTitle() {
+      const displayWrap = document.getElementById('boardTitleDisplayWrapper');
+      const editWrap = document.getElementById('boardTitleEditWrapper');
+      editWrap.classList.add('hidden');
+      editWrap.classList.remove('flex');
+      displayWrap.classList.remove('hidden');
+    }
+
+    function commitBoardTitle() {
+      const input = document.getElementById('boardTitleInput');
+      const editWrap = document.getElementById('boardTitleEditWrapper');
+      if (editWrap.classList.contains('hidden')) return;
+
+      const trimmed = input.value.trim();
+      if (trimmed && trimmed !== boardTitle) {
+        boardTitle = trimmed;
+        applyBoardTitleToUI();
+        saveAppState();
+        showToast('Board renamed');
+      }
+      cancelEditingBoardTitle();
+    }
+
+    function handleBoardTitleKeydown(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        commitBoardTitle();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        cancelEditingBoardTitle();
+      }
+    }
+
+    // =========================================================================
+    // 4. DATE FORMATTING, URGENCY & COURSE HELPERS
+    // =========================================================================
+    function getCourseById(courseId) {
+      return courses.find(c => c.id === courseId) || {
+        id: 'unknown',
+        name: 'General',
+        code: '',
+        color: 'slate'
+      };
+    }
+
+    function formatCourseDisplay(course) {
+      return course.code ? `${course.name} (${course.code})` : course.name;
+    }
+
+    function getCourseBadgeClasses(colorId) {
+      const found = COURSE_COLORS.find(c => c.id === colorId);
+      return found ? found.badge : 'bg-slate-100 text-slate-700 border-slate-200';
+    }
+
+    function formatHumanDate(isoDate, timeStr) {
+      if (!isoDate) return '';
+      const parts = isoDate.split('-').map(Number);
+      if (parts.length !== 3) return isoDate;
+      const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+      if (isNaN(dateObj.getTime())) return isoDate;
+
+      const formatted = dateObj.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+      return timeStr ? `${formatted} • ${timeStr}` : formatted;
+    }
+
+    function getUrgencyBadge(dueDate, dueTime, status) {
+      const humanStr = formatHumanDate(dueDate, dueTime);
+
+      if (status === 'Done') {
         return {
-          text: dueStr || 'Completed',
+          text: humanStr ? `Completed (${humanStr})` : 'Completed',
           classes: 'bg-emerald-50 text-emerald-700 border-emerald-200',
           icon: '✓'
         };
       }
 
-      if (!dueStr || dueStr.trim() === '') {
+      if (!dueDate) {
         return {
           text: 'No due date',
           classes: 'bg-slate-100 text-slate-600 border-slate-200',
-          icon: '🗓️'
+          icon: '📌'
         };
       }
 
-      // Attempt to parse date from strings like "Dec 17, 2026 (14:00)" or "Dec 21, 2026 00:00"
-      const dateMatch = dueStr.match(/([A-Za-z]{3,9}\s+\d{1,2},\s+\d{4})/);
-      if (dateMatch) {
-        const parsedDate = new Date(dateMatch[1]);
-        if (!isNaN(parsedDate.getTime())) {
-          // Reference date: Dec 16, 2026 (or current system date if later)
-          const now = new Date();
-          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-          const target = new Date(parsedDate.getFullYear(), parsedDate.getMonth(), parsedDate.getDate());
-          const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
+      const [yyyy, mm, dd] = dueDate.split('-').map(Number);
+      const target = new Date(yyyy, mm - 1, dd);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
 
-          if (diffDays < 0) {
-            return {
-              text: `${dueStr} (Past Due)`,
-              classes: 'bg-rose-100 text-rose-800 border-rose-300 font-semibold',
-              icon: '🔥'
-            };
-          } else if (diffDays <= 2) {
-            const label = diffDays === 0 ? 'Today' : diffDays === 1 ? 'Tomorrow' : `In ${diffDays} days`;
-            return {
-              text: `${dueStr} • ${label}`,
-              classes: 'bg-rose-50 text-rose-700 border-rose-200 font-semibold',
-              icon: '⏰'
-            };
-          } else if (diffDays <= 8) {
-            return {
-              text: `${dueStr} • In ${diffDays}d`,
-              classes: 'bg-amber-50 text-amber-800 border-amber-200 font-medium',
-              icon: '⏳'
-            };
-          } else {
-            return {
-              text: dueStr,
-              classes: 'bg-sky-50 text-sky-700 border-sky-200',
-              icon: '📅'
-            };
-          }
-        }
+      if (diffDays < 0) {
+        return {
+          text: `${humanStr} • Overdue`,
+          classes: 'bg-rose-100 text-rose-800 border-rose-300 font-semibold',
+          icon: '🔥'
+        };
+      } else if (diffDays === 0) {
+        return {
+          text: `${humanStr} • Due Today`,
+          classes: 'bg-rose-50 text-rose-700 border-rose-200 font-semibold',
+          icon: '⏰'
+        };
+      } else if (diffDays === 1) {
+        return {
+          text: `${humanStr} • Due Tomorrow`,
+          classes: 'bg-rose-50 text-rose-700 border-rose-200 font-semibold',
+          icon: '⏰'
+        };
+      } else if (diffDays <= 7) {
+        return {
+          text: `${humanStr} • Due in ${diffDays}d`,
+          classes: 'bg-amber-50 text-amber-800 border-amber-200 font-medium',
+          icon: '⏳'
+        };
+      } else {
+        return {
+          text: `${humanStr} • Due in ${diffDays}d`,
+          classes: 'bg-sky-50 text-sky-700 border-sky-200',
+          icon: '📅'
+        };
       }
-
-      // Non-specific dates like "Ongoing" or "Check Exams Dept"
-      return {
-        text: dueStr,
-        classes: 'bg-slate-100 text-slate-700 border-slate-200',
-        icon: '📌'
-      };
     }
 
     function getPriorityBadge(priority) {
@@ -584,18 +996,8 @@
       }
     }
 
-    function getCourseChipColor(course) {
-      const c = course.toLowerCase();
-      if (c.includes('878410307') || c.includes('chemistry b')) return 'bg-indigo-50 text-indigo-700 border-indigo-200';
-      if (c.includes('84313') || c.includes('nuclear')) return 'bg-orange-50 text-orange-800 border-orange-200';
-      if (c.includes('materials lab')) return 'bg-teal-50 text-teal-700 border-teal-200';
-      if (c.includes('mastai')) return 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200';
-      if (c.includes('84101') || c.includes('chemistry a')) return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-      return 'bg-slate-100 text-slate-700 border-slate-200';
-    }
-
     function escapeHTML(str) {
-      return String(str)
+      return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -603,44 +1005,53 @@
         .replace(/'/g, '&#39;');
     }
 
-    // Converts URLs and email addresses inside task details into clickable links
     function formatDetailsWithLinks(text) {
       const escaped = escapeHTML(text);
-      // Linkify http/https URLs
       const withUrls = escaped.replace(
         /(https?:\/\/[^\s)]+)/g,
-        '<a href="$1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-blue-600 hover:text-blue-800 underline break-all font-medium">$1</a>'
+        '<a href="$1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[#006838] hover:text-[#004d29] underline break-all font-medium">$1</a>'
       );
-      // Linkify emails
       return withUrls.replace(
         /([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9_-]+)/g,
-        '<a href="mailto:$1" onclick="event.stopPropagation()" class="text-blue-600 hover:text-blue-800 underline font-medium">$1</a>'
+        '<a href="mailto:$1" onclick="event.stopPropagation()" class="text-[#006838] hover:text-[#004d29] underline font-medium">$1</a>'
       );
     }
 
     // =========================================================================
-    // 4. RENDERING BOARD, FILTERS, AND STATS
+    // 5. RENDERING BOARD, COURSE DROPDOWNS & STATS
     // =========================================================================
-    function updateCourseFilterOptions() {
-      const select = document.getElementById('courseFilter');
-      const currentValue = select.value;
-      const uniqueCourses = [...new Set(tasks.map(t => t.course).filter(Boolean))].sort();
-
-      select.innerHTML = `<option value="ALL">All Courses & Items (${tasks.length})</option>`;
-      uniqueCourses.forEach(course => {
-        const count = tasks.filter(t => t.course === course).length;
+    function populateCourseDropdowns() {
+      // 1. Header Course Filter Dropdown
+      const filterSelect = document.getElementById('courseFilter');
+      const currentFilter = filterSelect.value;
+      filterSelect.innerHTML = `<option value="ALL">All Courses (${tasks.length})</option>`;
+      courses.forEach(c => {
+        const count = tasks.filter(t => t.courseId === c.id).length;
         const opt = document.createElement('option');
-        opt.value = course;
-        opt.textContent = `${course} (${count})`;
-        select.appendChild(opt);
+        opt.value = c.id;
+        opt.textContent = `${formatCourseDisplay(c)} (${count})`;
+        filterSelect.appendChild(opt);
       });
+      if ([...filterSelect.options].some(o => o.value === currentFilter)) {
+        filterSelect.value = currentFilter;
+      }
 
-      if ([...select.options].some(o => o.value === currentValue)) {
-        select.value = currentValue;
+      // 2. Task Modal Course Selector
+      const taskCourseSelect = document.getElementById('taskCourseSelect');
+      const currentTaskCourse = taskCourseSelect.value;
+      taskCourseSelect.innerHTML = '';
+      courses.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = formatCourseDisplay(c);
+        taskCourseSelect.appendChild(opt);
+      });
+      if ([...taskCourseSelect.options].some(o => o.value === currentTaskCourse)) {
+        taskCourseSelect.value = currentTaskCourse;
       }
     }
 
-    function renderStats(filteredTasks) {
+    function renderStats() {
       const total = tasks.length;
       const doneCount = tasks.filter(t => t.status === 'Done').length;
       const activeCount = total - doneCount;
@@ -656,44 +1067,69 @@
           <span class="font-semibold text-rose-700">${highPriorityActive}</span> High Priority
         </div>
         <div class="flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span class="font-semibold text-emerald-700">${doneCount}/${total}</span> Completed (${pct}%)
+          <span class="w-2 h-2 rounded-full bg-[#006838]"></span>
+          <span class="font-semibold text-[#006838]">${doneCount}/${total}</span> Completed (${pct}%)
+        </div>
+        <div class="flex items-center gap-1.5 text-slate-500">
+          <span>•</span>
+          <span><strong class="text-slate-700">${courses.length}</strong> Courses</span>
         </div>
       `;
     }
 
+    function sortTasksList(list, sortMode) {
+      const copy = [...list];
+      if (sortMode === 'DUE_ASC') {
+        copy.sort((a, b) => {
+          if (!a.dueDate && !b.dueDate) return 0;
+          if (!a.dueDate) return 1;
+          if (!b.dueDate) return -1;
+          const aKey = `${a.dueDate}T${a.dueTime || '23:59'}`;
+          const bKey = `${b.dueDate}T${b.dueTime || '23:59'}`;
+          return aKey.localeCompare(bKey);
+        });
+      } else if (sortMode === 'PRIORITY') {
+        const rank = { High: 1, Medium: 2, Low: 3 };
+        copy.sort((a, b) => (rank[a.priority] || 9) - (rank[b.priority] || 9));
+      }
+      return copy;
+    }
+
     function renderBoard() {
-      updateCourseFilterOptions();
+      populateCourseDropdowns();
+      renderStats();
 
       const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
-      const selectedCourse = document.getElementById('courseFilter').value;
+      const selectedCourseId = document.getElementById('courseFilter').value;
       const selectedPriority = document.getElementById('priorityFilter').value;
+      const sortMode = document.getElementById('sortSelect').value;
 
       const filteredTasks = tasks.filter(task => {
-        const matchesCourse = selectedCourse === 'ALL' || task.course === selectedCourse;
+        const courseObj = getCourseById(task.courseId);
+        const courseLabel = formatCourseDisplay(courseObj).toLowerCase();
+
+        const matchesCourse = selectedCourseId === 'ALL' || task.courseId === selectedCourseId;
         const matchesPriority = selectedPriority === 'ALL' || task.priority === selectedPriority;
         const matchesSearch =
           !searchQuery ||
           task.title.toLowerCase().includes(searchQuery) ||
-          task.course.toLowerCase().includes(searchQuery) ||
-          task.details.toLowerCase().includes(searchQuery) ||
-          task.due.toLowerCase().includes(searchQuery);
+          courseLabel.includes(searchQuery) ||
+          (task.details || '').toLowerCase().includes(searchQuery) ||
+          (task.dueDate || '').includes(searchQuery);
         return matchesCourse && matchesPriority && matchesSearch;
       });
-
-      renderStats(filteredTasks);
 
       const grid = document.getElementById('kanbanGrid');
       grid.innerHTML = '';
 
       COLUMNS.forEach((col, colIndex) => {
-        const colTasks = filteredTasks.filter(t => t.status === col.id);
+        const rawColTasks = filteredTasks.filter(t => t.status === col.id);
+        const colTasks = sortTasksList(rawColTasks, sortMode);
 
         const colEl = document.createElement('section');
         colEl.className = `column-dropzone bg-slate-100/80 border border-slate-200/90 rounded-2xl p-3.5 flex flex-col min-h-[340px] max-h-[calc(100vh-195px)] transition-all ${col.headerTint}`;
         colEl.dataset.status = col.id;
 
-        // Drag & Drop Listeners on Column
         colEl.addEventListener('dragover', handleDragOver);
         colEl.addEventListener('dragleave', handleDragLeave);
         colEl.addEventListener('drop', (e) => handleDrop(e, col.id));
@@ -730,9 +1166,10 @@
         const bodyEl = colEl.querySelector(`#col-body-${colIndex}`);
 
         colTasks.forEach(task => {
-          const urgency = getUrgencyBadge(task.due, task.status);
+          const courseObj = getCourseById(task.courseId);
+          const courseBadgeClass = getCourseBadgeClasses(courseObj.color);
+          const urgency = getUrgencyBadge(task.dueDate, task.dueTime, task.status);
           const priorityClass = getPriorityBadge(task.priority);
-          const courseClass = getCourseChipColor(task.course);
           const isDone = task.status === 'Done';
 
           const card = document.createElement('article');
@@ -751,8 +1188,8 @@
           card.innerHTML = `
             <!-- Top Row: Course Tag & Priority -->
             <div class="flex items-start justify-between gap-2 mb-2">
-              <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md border leading-snug ${courseClass}">
-                ${escapeHTML(task.course)}
+              <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md border leading-snug ${courseBadgeClass}">
+                ${escapeHTML(formatCourseDisplay(courseObj))}
               </span>
               <span class="shrink-0 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${priorityClass}">
                 ${escapeHTML(task.priority)}
@@ -796,7 +1233,7 @@
                     ? `<button
                         onclick="moveTask('${task.id}', '${nextCol}')"
                         title="Move right to ${nextCol}"
-                        class="px-2 py-1 rounded-lg text-xs font-medium text-blue-600 hover:bg-blue-50 transition cursor-pointer"
+                        class="px-2 py-1 rounded-lg text-xs font-medium text-[#006838] hover:bg-[#e6f2ec] transition cursor-pointer"
                       >${nextCol === 'Done' ? '✓ Done' : 'Move →'}</button>`
                     : ''
                 }
@@ -806,7 +1243,7 @@
                 <button
                   onclick="openTaskModal('${task.id}')"
                   title="Edit task"
-                  class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition cursor-pointer"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-[#006838] hover:bg-[#e6f2ec] transition cursor-pointer"
                 >
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 112.828 2.828L11.828 15.828a2 2 0 01-1.414.586H8v-2.414a2 2 0 01.586-1.414z"/></svg>
                 </button>
@@ -829,7 +1266,7 @@
     }
 
     // =========================================================================
-    // 5. DRAG AND DROP HANDLERS
+    // 6. DRAG AND DROP HANDLERS
     // =========================================================================
     function handleDragStart(e, taskId) {
       draggedTaskId = taskId;
@@ -872,15 +1309,223 @@
       if (idx === -1 || tasks[idx].status === newStatus) return;
 
       tasks[idx].status = newStatus;
-      saveTasks();
+      saveAppState();
       renderBoard();
       showToast(`Moved to "${newStatus}"`);
     }
 
     // =========================================================================
-    // 6. ADD / EDIT / DELETE TASK MODAL LOGIC
+    // 7. COURSE MANAGEMENT (MODAL + INLINE CREATOR)
     // =========================================================================
+    function renderColorSwatches(containerId, activeColor, onSelectFnName) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = COURSE_COLORS.map(c => {
+        const isSelected = c.id === activeColor;
+        return `
+          <button
+            type="button"
+            onclick="${onSelectFnName}('${c.id}')"
+            title="${c.label}"
+            style="background-color: ${c.dot};"
+            class="w-5 h-5 rounded-full transition transform cursor-pointer ${
+              isSelected ? 'ring-2 ring-offset-2 ring-slate-900 scale-110' : 'opacity-75 hover:opacity-100'
+            }"
+          ></button>
+        `;
+      }).join('');
+    }
+
+    function selectModalCourseColor(colorId) {
+      selectedModalCourseColor = colorId;
+      renderColorSwatches('modalColorSwatches', selectedModalCourseColor, 'selectModalCourseColor');
+    }
+
+    function selectInlineCourseColor(colorId) {
+      selectedInlineCourseColor = colorId;
+      renderColorSwatches('inlineColorSwatches', selectedInlineCourseColor, 'selectInlineCourseColor');
+    }
+
+    function openCoursesModal() {
+      resetCourseForm();
+      renderCoursesList();
+      const modal = document.getElementById('coursesModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('courseNameInput').focus();
+    }
+
+    function closeCoursesModal() {
+      const modal = document.getElementById('coursesModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      renderBoard();
+    }
+
+    function resetCourseForm() {
+      document.getElementById('courseForm').reset();
+      document.getElementById('editCourseIdInput').value = '';
+      document.getElementById('courseFormTitle').textContent = 'Add New Course';
+      document.getElementById('saveCourseSubmitBtn').textContent = '+ Add Course';
+      document.getElementById('cancelEditCourseBtn').classList.add('hidden');
+      selectedModalCourseColor = 'cyan';
+      renderColorSwatches('modalColorSwatches', selectedModalCourseColor, 'selectModalCourseColor');
+    }
+
+    function editCourseInModal(courseId) {
+      const course = courses.find(c => c.id === courseId);
+      if (!course) return;
+      document.getElementById('editCourseIdInput').value = course.id;
+      document.getElementById('courseNameInput').value = course.name;
+      document.getElementById('courseCodeInput').value = course.code || '';
+      document.getElementById('courseFormTitle').textContent = 'Edit Course';
+      document.getElementById('saveCourseSubmitBtn').textContent = 'Save Changes';
+      document.getElementById('cancelEditCourseBtn').classList.remove('hidden');
+      selectedModalCourseColor = course.color || 'cyan';
+      renderColorSwatches('modalColorSwatches', selectedModalCourseColor, 'selectModalCourseColor');
+      document.getElementById('courseNameInput').focus();
+    }
+
+    function saveCourseFromModal(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editCourseIdInput').value;
+      const name = document.getElementById('courseNameInput').value.trim();
+      const code = document.getElementById('courseCodeInput').value.trim();
+      if (!name) return;
+
+      if (editId) {
+        const idx = courses.findIndex(c => c.id === editId);
+        if (idx !== -1) {
+          courses[idx] = { ...courses[idx], name, code, color: selectedModalCourseColor };
+          showToast('Course updated');
+        }
+      } else {
+        courses.push({
+          id: 'course-' + Date.now(),
+          name,
+          code,
+          color: selectedModalCourseColor
+        });
+        showToast(`Added "${name}"`);
+      }
+
+      saveAppState();
+      resetCourseForm();
+      renderCoursesList();
+      populateCourseDropdowns();
+    }
+
+    function confirmDeleteCourse(courseId) {
+      const course = courses.find(c => c.id === courseId);
+      if (!course) return;
+
+      if (courses.length <= 1) {
+        showToast('You must keep at least one course on the board.', 'error');
+        return;
+      }
+
+      const linkedCount = tasks.filter(t => t.courseId === courseId).length;
+      const msg = linkedCount > 0
+        ? `"${course.name}" has ${linkedCount} task(s). Deleting it will reassign those tasks to another course.`
+        : `Remove "${course.name}" from your course list?`;
+
+      openConfirmModal('Delete Course?', msg, 'Delete Course', () => {
+        courses = courses.filter(c => c.id !== courseId);
+        const fallbackId = courses[0].id;
+        tasks = tasks.map(t => (t.courseId === courseId ? { ...t, courseId: fallbackId } : t));
+        saveAppState();
+        renderCoursesList();
+        renderBoard();
+        showToast('Course deleted');
+      });
+    }
+
+    function renderCoursesList() {
+      document.getElementById('coursesCountLabel').textContent = courses.length;
+      const container = document.getElementById('coursesListContainer');
+      container.innerHTML = courses.map(c => {
+        const badgeClass = getCourseBadgeClasses(c.color);
+        const taskCount = tasks.filter(t => t.courseId === c.id).length;
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-lg border truncate ${badgeClass}">
+                ${escapeHTML(formatCourseDisplay(c))}
+              </span>
+              <span class="text-xs text-slate-400 shrink-0">${taskCount} task${taskCount === 1 ? '' : 's'}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onclick="editCourseInModal('${c.id}')"
+                title="Edit course"
+                class="p-1.5 rounded-lg text-slate-400 hover:text-[#006838] hover:bg-[#e6f2ec] transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 112.828 2.828L11.828 15.828a2 2 0 01-1.414.586H8v-2.414a2 2 0 01.586-1.414z"/></svg>
+              </button>
+              <button
+                type="button"
+                onclick="confirmDeleteCourse('${c.id}')"
+                title="Delete course"
+                class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3m-9 0h10"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Inline Course Creator inside Add/Edit Task Modal
+    function toggleInlineCourseCreator(forceState = null) {
+      const box = document.getElementById('inlineCourseCreator');
+      const shouldShow = forceState !== null ? forceState : box.classList.contains('hidden');
+      if (shouldShow) {
+        box.classList.remove('hidden');
+        document.getElementById('inlineCourseName').value = '';
+        document.getElementById('inlineCourseCode').value = '';
+        selectedInlineCourseColor = 'cyan';
+        renderColorSwatches('inlineColorSwatches', selectedInlineCourseColor, 'selectInlineCourseColor');
+        document.getElementById('inlineCourseName').focus();
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function saveInlineCourse() {
+      const name = document.getElementById('inlineCourseName').value.trim();
+      const code = document.getElementById('inlineCourseCode').value.trim();
+      if (!name) {
+        showToast('Please enter a course name first.', 'error');
+        return;
+      }
+      const newCourse = {
+        id: 'course-' + Date.now(),
+        name,
+        code,
+        color: selectedInlineCourseColor
+      };
+      courses.push(newCourse);
+      saveAppState();
+      populateCourseDropdowns();
+      document.getElementById('taskCourseSelect').value = newCourse.id;
+      toggleInlineCourseCreator(false);
+      showToast(`Created & selected "${name}"`);
+    }
+
+    // =========================================================================
+    // 8. ADD / EDIT / DELETE TASK MODAL LOGIC
+    // =========================================================================
+    function clearDueDateInputs() {
+      document.getElementById('taskDueDateInput').value = '';
+      document.getElementById('taskDueTimeInput').value = '';
+    }
+
     function openTaskModal(taskId = null, defaultStatus = 'To Do') {
+      populateCourseDropdowns();
+      toggleInlineCourseCreator(false);
+
       const modal = document.getElementById('taskModal');
       const form = document.getElementById('taskForm');
       form.reset();
@@ -891,16 +1536,23 @@
         document.getElementById('modalTitle').textContent = 'Edit Academic Task';
         document.getElementById('taskIdInput').value = task.id;
         document.getElementById('taskTitleInput').value = task.title;
-        document.getElementById('taskCourseInput').value = task.course;
+        document.getElementById('taskCourseSelect').value = task.courseId;
         document.getElementById('taskStatusInput').value = task.status;
-        document.getElementById('taskDueInput').value = task.due;
+        document.getElementById('taskDueDateInput').value = task.dueDate || '';
+        document.getElementById('taskDueTimeInput').value = task.dueTime || '';
         document.getElementById('taskPriorityInput').value = task.priority;
-        document.getElementById('taskDetailsInput').value = task.details;
+        document.getElementById('taskDetailsInput').value = task.details || '';
       } else {
         document.getElementById('modalTitle').textContent = 'Add Academic Task';
         document.getElementById('taskIdInput').value = '';
         document.getElementById('taskStatusInput').value = defaultStatus;
         document.getElementById('taskPriorityInput').value = 'Medium';
+
+        // If user currently filtered by a specific course, pre-select it
+        const activeFilter = document.getElementById('courseFilter').value;
+        if (activeFilter !== 'ALL' && courses.some(c => c.id === activeFilter)) {
+          document.getElementById('taskCourseSelect').value = activeFilter;
+        }
       }
 
       modal.classList.remove('hidden');
@@ -918,35 +1570,36 @@
       e.preventDefault();
       const id = document.getElementById('taskIdInput').value;
       const title = document.getElementById('taskTitleInput').value.trim();
-      const course = document.getElementById('taskCourseInput').value.trim();
+      const courseId = document.getElementById('taskCourseSelect').value;
       const status = document.getElementById('taskStatusInput').value;
-      const due = document.getElementById('taskDueInput').value.trim();
+      const dueDate = document.getElementById('taskDueDateInput').value;
+      const dueTime = document.getElementById('taskDueTimeInput').value;
       const priority = document.getElementById('taskPriorityInput').value;
       const details = document.getElementById('taskDetailsInput').value.trim();
 
-      if (!title || !course) return;
+      if (!title || !courseId) return;
 
       if (id) {
         const idx = tasks.findIndex(t => t.id === id);
         if (idx !== -1) {
-          tasks[idx] = { ...tasks[idx], title, course, status, due, priority, details };
+          tasks[idx] = { ...tasks[idx], title, courseId, status, dueDate, dueTime, priority, details };
           showToast('Task updated');
         }
       } else {
-        const newTask = {
+        tasks.unshift({
           id: 'task-' + Date.now(),
           title,
-          course,
+          courseId,
           status,
-          due,
+          dueDate,
+          dueTime,
           priority,
           details
-        };
-        tasks.unshift(newTask);
+        });
         showToast('New task added');
       }
 
-      saveTasks();
+      saveAppState();
       renderBoard();
       closeTaskModal();
     }
@@ -989,7 +1642,7 @@
         'Delete',
         () => {
           tasks = tasks.filter(t => t.id !== taskId);
-          saveTasks();
+          saveAppState();
           renderBoard();
           showToast('Task deleted');
         }
@@ -998,26 +1651,28 @@
 
     function openResetConfirm() {
       openConfirmModal(
-        'Reset Board to Default Tasks?',
-        'This will restore all 10 original Bar-Ilan University tasks and overwrite any custom edits.',
+        'Reset Board to Demo Data?',
+        'This will restore the default Bar-Ilan University courses (including Inorganic Chemistry), board title, and original tasks.',
         'Reset Board',
         () => {
+          boardTitle = DEFAULT_BOARD_TITLE;
+          courses = JSON.parse(JSON.stringify(DEFAULT_COURSES));
           tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
-          saveTasks();
+          applyBoardTitleToUI();
+          saveAppState();
           renderBoard();
-          showToast('Board restored to default BIU tasks');
+          showToast('Board restored to default BIU data');
         }
       );
     }
 
     // =========================================================================
-    // 7. JSON / CSV EXPORT & IMPORT
+    // 9. JSON / CSV EXPORT & IMPORT
     // =========================================================================
     function toggleDataMenu() {
       document.getElementById('dataMenuDropdown').classList.toggle('hidden');
     }
 
-    // Close dropdown when clicking outside
     document.addEventListener('click', (e) => {
       const wrapper = document.getElementById('dataMenuWrapper');
       const dropdown = document.getElementById('dataMenuDropdown');
@@ -1040,9 +1695,11 @@
 
     function exportJSON() {
       const payload = {
+        boardTitle,
         student: 'Shy Alon',
         university: 'Bar-Ilan University',
         exportedAt: new Date().toISOString(),
+        courses,
         tasks
       };
       downloadFile(JSON.stringify(payload, null, 2), 'biu_academic_kanban.json', 'application/json');
@@ -1050,13 +1707,25 @@
     }
 
     function exportCSV() {
-      const headers = ['id', 'status', 'course', 'title', 'due', 'priority', 'details'];
+      const headers = ['id', 'status', 'course', 'courseCode', 'title', 'dueDate', 'dueTime', 'priority', 'details'];
       const escapeCSV = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
       const rows = [
         headers.join(','),
-        ...tasks.map(t => headers.map(h => escapeCSV(t[h])).join(','))
+        ...tasks.map(t => {
+          const c = getCourseById(t.courseId);
+          return [
+            t.id,
+            t.status,
+            c.name,
+            c.code,
+            t.title,
+            t.dueDate,
+            t.dueTime,
+            t.priority,
+            t.details
+          ].map(escapeCSV).join(',');
+        })
       ];
-      // Add UTF-8 BOM so Hebrew text renders cleanly in Excel
       const csvContent = '\uFEFF' + rows.join('\n');
       downloadFile(csvContent, 'biu_academic_kanban.csv', 'text/csv;charset=utf-8;');
       showToast('Exported CSV spreadsheet');
@@ -1092,16 +1761,41 @@
       reader.onload = (e) => {
         try {
           const text = e.target.result;
-          let importedTasks = [];
 
           if (file.name.toLowerCase().endsWith('.json')) {
             const parsed = JSON.parse(text);
-            importedTasks = Array.isArray(parsed) ? parsed : parsed.tasks;
+            if (parsed.boardTitle) {
+              boardTitle = parsed.boardTitle;
+              applyBoardTitleToUI();
+            }
+            if (Array.isArray(parsed.courses) && parsed.courses.length > 0) {
+              courses = parsed.courses;
+            }
+            const rawTasks = Array.isArray(parsed) ? parsed : parsed.tasks;
+            if (!Array.isArray(rawTasks)) throw new Error('Invalid JSON task structure.');
+
+            tasks = rawTasks.map(t => {
+              const legacyDate = t.dueDate ? { dueDate: t.dueDate, dueTime: t.dueTime || '' } : parseLegacyDateString(t.due || '');
+              const courseId = t.courseId && courses.some(c => c.id === t.courseId)
+                ? t.courseId
+                : mapLegacyCourseToId(t.course || '', courses);
+              return {
+                id: t.id || 'task-' + Date.now() + '-' + Math.random(),
+                status: COLUMNS.some(c => c.id === t.status) ? t.status : 'To Do',
+                courseId,
+                title: t.title || 'Untitled Task',
+                dueDate: legacyDate.dueDate,
+                dueTime: legacyDate.dueTime,
+                priority: ['High', 'Medium', 'Low'].includes(t.priority) ? t.priority : 'Medium',
+                details: t.details || ''
+              };
+            });
           } else if (file.name.toLowerCase().endsWith('.csv')) {
             const cleanText = text.replace(/^\uFEFF/, '');
             const lines = cleanText.split(/\r?\n/).filter(l => l.trim());
             if (lines.length < 2) throw new Error('CSV file has no data rows.');
             const headers = parseCSVLine(lines[0]).map(h => h.trim().toLowerCase());
+            const importedTasks = [];
 
             for (let i = 1; i < lines.length; i++) {
               const vals = parseCSVLine(lines[i]);
@@ -1109,24 +1803,26 @@
               headers.forEach((h, idx) => {
                 obj[h] = vals[idx] ?? '';
               });
+              const courseId = mapLegacyCourseToId(obj.course || '', courses);
+              const parsedDate = obj.duedate
+                ? { dueDate: obj.duedate, dueTime: obj.duetime || '' }
+                : parseLegacyDateString(obj.due || '');
+
               importedTasks.push({
                 id: obj.id || 'task-' + Date.now() + '-' + i,
                 status: COLUMNS.some(c => c.id === obj.status) ? obj.status : 'To Do',
-                course: obj.course || 'General',
+                courseId,
                 title: obj.title || 'Untitled Task',
-                due: obj.due || '',
+                dueDate: parsedDate.dueDate,
+                dueTime: parsedDate.dueTime,
                 priority: ['High', 'Medium', 'Low'].includes(obj.priority) ? obj.priority : 'Medium',
                 details: obj.details || ''
               });
             }
+            tasks = importedTasks;
           }
 
-          if (!Array.isArray(importedTasks) || importedTasks.length === 0) {
-            throw new Error('No valid tasks found in file.');
-          }
-
-          tasks = importedTasks;
-          saveTasks();
+          saveAppState();
           renderBoard();
           showToast(`Imported ${tasks.length} tasks successfully`);
         } catch (err) {
@@ -1139,7 +1835,7 @@
     }
 
     // =========================================================================
-    // 8. TOAST NOTIFICATIONS & KEYBOARD SHORTCUTS
+    // 10. TOAST NOTIFICATIONS & KEYBOARD SHORTCUTS
     // =========================================================================
     function showToast(message, type = 'success') {
       const container = document.getElementById('toastContainer');
@@ -1160,10 +1856,10 @@
       }, 2600);
     }
 
-    // Close modals with Escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeTaskModal();
+        closeCoursesModal();
         closeConfirmModal();
         document.getElementById('dataMenuDropdown').classList.add('hidden');
       }
@@ -1171,7 +1867,7 @@
 
     // Initialize Application
     window.addEventListener('DOMContentLoaded', () => {
-      loadTasks();
+      loadAppState();
       renderBoard();
     });
   </script>
