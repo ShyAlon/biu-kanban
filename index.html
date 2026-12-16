@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIU M.Sc. Chemistry — Academic Kanban Board</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            biu: {
+              navy: '#0f294a',
+              blue: '#1d4ed8',
+              gold: '#d97706',
+              light: '#f1f5f9',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Custom subtle scrollbars for Kanban columns */
+    .kanban-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .kanban-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .kanban-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .kanban-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Drag and drop visual cues */
+    .task-card {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+    .task-card:active {
+      cursor: grabbing;
+    }
+    .task-card.dragging {
+      opacity: 0.45;
+      transform: scale(0.98);
+    }
+    .column-dropzone.drag-over {
+      background-color: rgba(29, 78, 216, 0.06);
+      border-color: #3b82f6;
+      box-shadow: inset 0 0 0 2px rgba(59, 130, 246, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- Top Navigation & Controls Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand & Student Header -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-900 to-blue-700 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+              🧪
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Academic Task Board</h1>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-800 border border-blue-200">
+                  Bar-Ilan University • M.Sc. Chemistry
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Student: <span class="font-medium text-slate-700">Shy Alon</span> • Offline Auto-Saved Workspace
+              </p>
+            </div>
+          </div>
+
+          <!-- Primary Add Button (Visible on Mobile Top-Right) -->
+          <button onclick="openTaskModal()" class="lg:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Add</span>
+          </button>
+        </div>
+
+        <!-- Filter, Search & Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <!-- Search Input -->
+          <div class="relative flex-1 sm:flex-initial sm:w-52">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search tasks or notes..."
+              oninput="renderBoard()"
+              class="w-full pl-9 pr-3 py-1.5 text-sm bg-slate-100/80 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition"
+            />
+          </div>
+
+          <!-- Course Filter Dropdown -->
+          <select
+            id="courseFilter"
+            onchange="renderBoard()"
+            class="px-3 py-1.5 text-sm bg-white border border-slate-200 rounded-xl text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 cursor-pointer"
+          >
+            <option value="ALL">All Courses & Items</option>
+          </select>
+
+          <!-- Priority Filter Dropdown -->
+          <select
+            id="priorityFilter"
+            onchange="renderBoard()"
+            class="px-3 py-1.5 text-sm bg-white border border-slate-200 rounded-xl text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 cursor-pointer"
+          >
+            <option value="ALL">All Priorities</option>
+            <option value="High">High Priority</option>
+            <option value="Medium">Medium Priority</option>
+            <option value="Low">Low Priority</option>
+          </select>
+
+          <!-- Export / Import / Reset Dropdown Menu -->
+          <div class="relative" id="dataMenuWrapper">
+            <button
+              onclick="toggleDataMenu()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-sm font-medium transition cursor-pointer"
+              title="Export, Import, or Reset Board"
+            >
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+              </svg>
+              <span>Data</span>
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+
+            <div id="dataMenuDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-40">
+              <div class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Export Backup</div>
+              <button onclick="exportJSON(); toggleDataMenu();" class="w-full text-left px-3.5 py-2 text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
+                <span class="text-blue-600 font-mono text-xs font-bold">{ }</span> Export as JSON
+              </button>
+              <button onclick="exportCSV(); toggleDataMenu();" class="w-full text-left px-3.5 py-2 text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
+                <span class="text-emerald-600 font-mono text-xs font-bold">CSV</span> Export as CSV (Excel)
+              </button>
+              <div class="my-1 border-t border-slate-100"></div>
+              <div class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Restore / Reset</div>
+              <label class="w-full text-left px-3.5 py-2 text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M16 8l-4-4m0 0L8 8m4-4v12"/></svg>
+                <span>Import JSON / CSV</span>
+                <input type="file" id="importFileInput" accept=".json,.csv" onchange="handleImportFile(event)" class="hidden" />
+              </label>
+              <button onclick="openResetConfirm(); toggleDataMenu();" class="w-full text-left px-3.5 py-2 text-sm text-rose-600 hover:bg-rose-50 flex items-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <span>Reset to Default Tasks</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Desktop Add Task Button -->
+          <button onclick="openTaskModal()" class="hidden lg:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>New Task</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Progress Strip -->
+      <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5" id="statsBar">
+          <!-- Populated dynamically -->
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-slate-400 hidden sm:inline">Drag cards between columns or use card arrows on mobile</span>
+          <span id="saveIndicator" class="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Saved locally
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Kanban Board Area -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5">
+    <div id="kanbanGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 items-start">
+      <!-- 4 Columns rendered here -->
+    </div>
+  </main>
+
+  <!-- Add / Edit Task Modal -->
+  <div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-fadeIn">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+        <h2 id="modalTitle" class="text-base font-bold text-slate-900">Add Academic Task</h2>
+        <button onclick="closeTaskModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="taskForm" onsubmit="saveTaskFromModal(event)" class="p-6 space-y-4">
+        <input type="hidden" id="taskIdInput" />
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Task Title *</label>
+          <input
+            id="taskTitleInput"
+            type="text"
+            required
+            placeholder="e.g., Homework 5: Chemical Kinetics"
+            class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Course / Category *</label>
+            <input
+              id="taskCourseInput"
+              type="text"
+              list="courseSuggestions"
+              required
+              placeholder="e.g., General Chemistry B (878410307)"
+              class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            />
+            <datalist id="courseSuggestions">
+              <option value="General Chemistry B (878410307)"></option>
+              <option value="Introduction to Nuclear Energy (84313-01)"></option>
+              <option value="Materials Lab (Group 2)"></option>
+              <option value="Prof. Yitzhak Mastai's Course"></option>
+              <option value="General Chemistry A (84101-07)"></option>
+              <option value="Chemistry Department"></option>
+              <option value="Academic Lecture / Seminar"></option>
+            </datalist>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Column Status</label>
+            <select
+              id="taskStatusInput"
+              class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            >
+              <option value="To Do">To Do</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Review / Decision">Review / Decision</option>
+              <option value="Done">Done</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Due Date / Timing</label>
+            <input
+              id="taskDueInput"
+              type="text"
+              placeholder="e.g., Dec 21, 2026 00:00"
+              class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Priority</label>
+            <select
+              id="taskPriorityInput"
+              class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            >
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Details, Links & Notes</label>
+          <textarea
+            id="taskDetailsInput"
+            rows="3"
+            placeholder="Include submission links, room numbers, email instructions, or team notes..."
+            class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+          ></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100">
+          <button type="button" onclick="closeTaskModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer">
+            Save Task
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal (No window.confirm!) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6">
+      <div class="flex items-start gap-3.5">
+        <div id="confirmIconBox" class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/></svg>
+        </div>
+        <div>
+          <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Confirm Action</h3>
+          <p id="confirmMessage" class="text-sm text-slate-600 mt-1">Are you sure you want to proceed?</p>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirmActionBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition cursor-pointer">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. INITIAL DATA: SHY ALON'S BAR-ILAN UNIVERSITY M.SC. CHEMISTRY TASKS
+    // =========================================================================
+    const STORAGE_KEY = 'biu_shy_alon_kanban_v1';
+
+    const COLUMNS = [
+      {
+        id: 'To Do',
+        label: 'To Do',
+        accent: 'bg-blue-600',
+        badgeBg: 'bg-blue-50 text-blue-700 border-blue-200',
+        headerTint: 'border-t-4 border-t-blue-600'
+      },
+      {
+        id: 'In Progress',
+        label: 'In Progress',
+        accent: 'bg-amber-500',
+        badgeBg: 'bg-amber-50 text-amber-800 border-amber-200',
+        headerTint: 'border-t-4 border-t-amber-500'
+      },
+      {
+        id: 'Review / Decision',
+        label: 'Review / Decision',
+        accent: 'bg-purple-600',
+        badgeBg: 'bg-purple-50 text-purple-700 border-purple-200',
+        headerTint: 'border-t-4 border-t-purple-600'
+      },
+      {
+        id: 'Done',
+        label: 'Done',
+        accent: 'bg-emerald-600',
+        badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        headerTint: 'border-t-4 border-t-emerald-600'
+      }
+    ];
+
+    const DEFAULT_TASKS = [
+      {
+        id: 'task-1',
+        status: 'To Do',
+        course: 'General Chemistry B (878410307)',
+        title: 'Homework 4: Thermodynamics (הגשת תרגיל בית 4 - תרמודינמיקה)',
+        due: 'Dec 21, 2026 00:00',
+        priority: 'High',
+        details: 'Submit via Lemida (https://lemida.biu.ac.il/mod/assign/view.php?id=3342763).'
+      },
+      {
+        id: 'task-2',
+        status: 'In Progress',
+        course: 'Introduction to Nuclear Energy (84313-01)',
+        title: 'Poster Topic Approval & PDF Submission',
+        due: 'Dec 24, 2026',
+        priority: 'High',
+        details: 'Obtain topic approval from lecturers (Dr. Michal Brandis & Dr. Gregory Gershinsky), then email final poster PDF (90x70 cm, PDF only) to Chemistry.Office@biu.ac.il by Dec 24, 2026 for departmental printing.'
+      },
+      {
+        id: 'task-3',
+        status: 'To Do',
+        course: 'Introduction to Nuclear Energy (84313-01)',
+        title: 'Poster Presentation',
+        due: 'Jan 7, 2027 (08:00–10:00)',
+        priority: 'Medium',
+        details: 'Present final poster at the Faculty Plaza (רחבת הפקולטה).'
+      },
+      {
+        id: 'task-4',
+        status: 'To Do',
+        course: 'Academic Lecture — Hanoch Senderowitz',
+        title: 'Zoom Lecture — Hanoch Senderowitz',
+        due: 'Dec 17, 2026 (14:00)',
+        priority: 'Medium',
+        details: 'Attend scheduled Zoom meeting (https://biu-ac-il.zoom.us/j/8767788811?omn=86097641786, Meeting ID: 876 778 8811).'
+      },
+      {
+        id: 'task-5',
+        status: 'Review / Decision',
+        course: 'Materials Lab (Group 2)',
+        title: 'Session 2 & 3 Follow-up Report Check',
+        due: 'Ongoing',
+        priority: 'Medium',
+        details: "Verify with team (Eran, Matan, Itzik) whether a follow-up lab report is needed using Amitay Ginsberg's SharePoint data, including averaging multiple fluorescence spectrum rows from the Session 2 CSV file."
+      },
+      {
+        id: 'task-6',
+        status: 'Review / Decision',
+        course: "Prof. Yitzhak Mastai's Course",
+        title: 'Moed B Decision',
+        due: 'Check Exams Dept',
+        priority: 'Low',
+        details: 'Moed A grades were submitted Dec 15. Decide whether to take Moed B (best grade between Moed A and Moed B is kept).'
+      },
+      {
+        id: 'task-7',
+        status: 'Review / Decision',
+        course: 'Chemistry Department',
+        title: 'Chemistry Department Poster Conference (12.01.2027)',
+        due: 'Before Jan 12, 2027',
+        priority: 'Low',
+        details: 'Decide whether to register/participate via Chemistry Research Students form (https://forms.cloud.microsoft/r/nZSKCH6d3v).'
+      },
+      {
+        id: 'task-8',
+        status: 'Done',
+        course: 'General Chemistry B (878410307)',
+        title: 'Homework 1, 2 & 3',
+        due: 'Completed Dec 10–16, 2026',
+        priority: 'Low',
+        details: 'Submitted Equilibrium (HW 1), Solubility & Sparingly Soluble Salts (HW 2), and Thermochemistry (HW 3) on Lemida.'
+      },
+      {
+        id: 'task-9',
+        status: 'Done',
+        course: 'Materials Lab (Group 2)',
+        title: 'Optical Isomers Crystallization Report',
+        due: 'Completed Nov 27, 2026',
+        priority: 'Low',
+        details: 'Submitted lab report on separation of optical isomers by crystallization methods.'
+      },
+      {
+        id: 'task-10',
+        status: 'Done',
+        course: 'General Chemistry A (84101-07)',
+        title: 'Final Grade Posted (100.00)',
+        due: 'Completed Dec 16, 2026',
+        priority: 'Low',
+        details: 'Final grade of 100.00 recorded by Exams Department.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================================
+    let tasks = [];
+    let draggedTaskId = null;
+
+    function loadTasks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            tasks = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Could not read localStorage, using defaults:', e);
+      }
+      tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+      saveTasks(false);
+    }
+
+    function saveTasks(showPulse = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        if (showPulse) {
+          const indicator = document.getElementById('saveIndicator');
+          if (indicator) {
+            indicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> Saved`;
+            setTimeout(() => {
+              indicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Saved locally`;
+            }, 900);
+          }
+        }
+      } catch (e) {
+        showToast('Warning: Browser storage is restricted in this view.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 3. DUE-DATE URGENCY & LINK PARSING HELPERS
+    // =========================================================================
+    function getUrgencyBadge(dueStr, status) {
+      if (status === 'Done' || /^completed/i.test(dueStr.trim())) {
+        return {
+          text: dueStr || 'Completed',
+          classes: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          icon: '✓'
+        };
+      }
+
+      if (!dueStr || dueStr.trim() === '') {
+        return {
+          text: 'No due date',
+          classes: 'bg-slate-100 text-slate-600 border-slate-200',
+          icon: '🗓️'
+        };
+      }
+
+      // Attempt to parse date from strings like "Dec 17, 2026 (14:00)" or "Dec 21, 2026 00:00"
+      const dateMatch = dueStr.match(/([A-Za-z]{3,9}\s+\d{1,2},\s+\d{4})/);
+      if (dateMatch) {
+        const parsedDate = new Date(dateMatch[1]);
+        if (!isNaN(parsedDate.getTime())) {
+          // Reference date: Dec 16, 2026 (or current system date if later)
+          const now = new Date();
+          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          const target = new Date(parsedDate.getFullYear(), parsedDate.getMonth(), parsedDate.getDate());
+          const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
+
+          if (diffDays < 0) {
+            return {
+              text: `${dueStr} (Past Due)`,
+              classes: 'bg-rose-100 text-rose-800 border-rose-300 font-semibold',
+              icon: '🔥'
+            };
+          } else if (diffDays <= 2) {
+            const label = diffDays === 0 ? 'Today' : diffDays === 1 ? 'Tomorrow' : `In ${diffDays} days`;
+            return {
+              text: `${dueStr} • ${label}`,
+              classes: 'bg-rose-50 text-rose-700 border-rose-200 font-semibold',
+              icon: '⏰'
+            };
+          } else if (diffDays <= 8) {
+            return {
+              text: `${dueStr} • In ${diffDays}d`,
+              classes: 'bg-amber-50 text-amber-800 border-amber-200 font-medium',
+              icon: '⏳'
+            };
+          } else {
+            return {
+              text: dueStr,
+              classes: 'bg-sky-50 text-sky-700 border-sky-200',
+              icon: '📅'
+            };
+          }
+        }
+      }
+
+      // Non-specific dates like "Ongoing" or "Check Exams Dept"
+      return {
+        text: dueStr,
+        classes: 'bg-slate-100 text-slate-700 border-slate-200',
+        icon: '📌'
+      };
+    }
+
+    function getPriorityBadge(priority) {
+      switch (priority) {
+        case 'High':
+          return 'bg-rose-50 text-rose-700 border-rose-200';
+        case 'Medium':
+          return 'bg-amber-50 text-amber-700 border-amber-200';
+        default:
+          return 'bg-slate-100 text-slate-600 border-slate-200';
+      }
+    }
+
+    function getCourseChipColor(course) {
+      const c = course.toLowerCase();
+      if (c.includes('878410307') || c.includes('chemistry b')) return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+      if (c.includes('84313') || c.includes('nuclear')) return 'bg-orange-50 text-orange-800 border-orange-200';
+      if (c.includes('materials lab')) return 'bg-teal-50 text-teal-700 border-teal-200';
+      if (c.includes('mastai')) return 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200';
+      if (c.includes('84101') || c.includes('chemistry a')) return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      return 'bg-slate-100 text-slate-700 border-slate-200';
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Converts URLs and email addresses inside task details into clickable links
+    function formatDetailsWithLinks(text) {
+      const escaped = escapeHTML(text);
+      // Linkify http/https URLs
+      const withUrls = escaped.replace(
+        /(https?:\/\/[^\s)]+)/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-blue-600 hover:text-blue-800 underline break-all font-medium">$1</a>'
+      );
+      // Linkify emails
+      return withUrls.replace(
+        /([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9_-]+)/g,
+        '<a href="mailto:$1" onclick="event.stopPropagation()" class="text-blue-600 hover:text-blue-800 underline font-medium">$1</a>'
+      );
+    }
+
+    // =========================================================================
+    // 4. RENDERING BOARD, FILTERS, AND STATS
+    // =========================================================================
+    function updateCourseFilterOptions() {
+      const select = document.getElementById('courseFilter');
+      const currentValue = select.value;
+      const uniqueCourses = [...new Set(tasks.map(t => t.course).filter(Boolean))].sort();
+
+      select.innerHTML = `<option value="ALL">All Courses & Items (${tasks.length})</option>`;
+      uniqueCourses.forEach(course => {
+        const count = tasks.filter(t => t.course === course).length;
+        const opt = document.createElement('option');
+        opt.value = course;
+        opt.textContent = `${course} (${count})`;
+        select.appendChild(opt);
+      });
+
+      if ([...select.options].some(o => o.value === currentValue)) {
+        select.value = currentValue;
+      }
+    }
+
+    function renderStats(filteredTasks) {
+      const total = tasks.length;
+      const doneCount = tasks.filter(t => t.status === 'Done').length;
+      const activeCount = total - doneCount;
+      const highPriorityActive = tasks.filter(t => t.status !== 'Done' && t.priority === 'High').length;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+      document.getElementById('statsBar').innerHTML = `
+        <div class="flex items-center gap-1.5">
+          <span class="font-semibold text-slate-800">${activeCount}</span> Active Tasks
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span class="font-semibold text-rose-700">${highPriorityActive}</span> High Priority
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="font-semibold text-emerald-700">${doneCount}/${total}</span> Completed (${pct}%)
+        </div>
+      `;
+    }
+
+    function renderBoard() {
+      updateCourseFilterOptions();
+
+      const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+      const selectedCourse = document.getElementById('courseFilter').value;
+      const selectedPriority = document.getElementById('priorityFilter').value;
+
+      const filteredTasks = tasks.filter(task => {
+        const matchesCourse = selectedCourse === 'ALL' || task.course === selectedCourse;
+        const matchesPriority = selectedPriority === 'ALL' || task.priority === selectedPriority;
+        const matchesSearch =
+          !searchQuery ||
+          task.title.toLowerCase().includes(searchQuery) ||
+          task.course.toLowerCase().includes(searchQuery) ||
+          task.details.toLowerCase().includes(searchQuery) ||
+          task.due.toLowerCase().includes(searchQuery);
+        return matchesCourse && matchesPriority && matchesSearch;
+      });
+
+      renderStats(filteredTasks);
+
+      const grid = document.getElementById('kanbanGrid');
+      grid.innerHTML = '';
+
+      COLUMNS.forEach((col, colIndex) => {
+        const colTasks = filteredTasks.filter(t => t.status === col.id);
+
+        const colEl = document.createElement('section');
+        colEl.className = `column-dropzone bg-slate-100/80 border border-slate-200/90 rounded-2xl p-3.5 flex flex-col min-h-[340px] max-h-[calc(100vh-195px)] transition-all ${col.headerTint}`;
+        colEl.dataset.status = col.id;
+
+        // Drag & Drop Listeners on Column
+        colEl.addEventListener('dragover', handleDragOver);
+        colEl.addEventListener('dragleave', handleDragLeave);
+        colEl.addEventListener('drop', (e) => handleDrop(e, col.id));
+
+        colEl.innerHTML = `
+          <div class="flex items-center justify-between mb-3 px-1">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full ${col.accent}"></span>
+              <h2 class="text-sm font-bold text-slate-800 tracking-tight">${escapeHTML(col.label)}</h2>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full border ${col.badgeBg}">
+                ${colTasks.length}
+              </span>
+            </div>
+            <button
+              onclick="openTaskModal(null, '${escapeHTML(col.id)}')"
+              title="Add task to ${escapeHTML(col.label)}"
+              class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            </button>
+          </div>
+
+          <div class="kanban-scroll flex-1 overflow-y-auto space-y-3 pr-0.5" id="col-body-${colIndex}">
+            ${
+              colTasks.length === 0
+                ? `<div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center text-xs text-slate-400 select-none">
+                     Drop tasks here or click + to add
+                   </div>`
+                : ''
+            }
+          </div>
+        `;
+
+        const bodyEl = colEl.querySelector(`#col-body-${colIndex}`);
+
+        colTasks.forEach(task => {
+          const urgency = getUrgencyBadge(task.due, task.status);
+          const priorityClass = getPriorityBadge(task.priority);
+          const courseClass = getCourseChipColor(task.course);
+          const isDone = task.status === 'Done';
+
+          const card = document.createElement('article');
+          card.className = `task-card bg-white rounded-xl border border-slate-200/90 p-3.5 shadow-xs hover:shadow-md hover:border-slate-300 cursor-grab select-none ${
+            isDone ? 'opacity-85 bg-slate-50/70' : ''
+          }`;
+          card.draggable = true;
+          card.dataset.taskId = task.id;
+
+          card.addEventListener('dragstart', (e) => handleDragStart(e, task.id));
+          card.addEventListener('dragend', handleDragEnd);
+
+          const prevCol = colIndex > 0 ? COLUMNS[colIndex - 1].id : null;
+          const nextCol = colIndex < COLUMNS.length - 1 ? COLUMNS[colIndex + 1].id : null;
+
+          card.innerHTML = `
+            <!-- Top Row: Course Tag & Priority -->
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md border leading-snug ${courseClass}">
+                ${escapeHTML(task.course)}
+              </span>
+              <span class="shrink-0 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${priorityClass}">
+                ${escapeHTML(task.priority)}
+              </span>
+            </div>
+
+            <!-- Task Title -->
+            <h3 class="text-sm font-bold text-slate-900 leading-snug mb-1.5 ${isDone ? 'line-through text-slate-500' : ''}" dir="auto">
+              ${escapeHTML(task.title)}
+            </h3>
+
+            <!-- Details / Links -->
+            ${
+              task.details
+                ? `<p class="text-xs text-slate-600 leading-relaxed mb-3 break-words" dir="auto">${formatDetailsWithLinks(task.details)}</p>`
+                : ''
+            }
+
+            <!-- Due Date Urgency Pill -->
+            <div class="mb-3">
+              <span class="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg border ${urgency.classes}">
+                <span>${urgency.icon}</span>
+                <span>${escapeHTML(urgency.text)}</span>
+              </span>
+            </div>
+
+            <!-- Card Footer: Quick Move Buttons + Edit/Delete -->
+            <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1">
+                ${
+                  prevCol
+                    ? `<button
+                        onclick="moveTask('${task.id}', '${prevCol}')"
+                        title="Move left to ${prevCol}"
+                        class="px-2 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition cursor-pointer"
+                      >←</button>`
+                    : ''
+                }
+                ${
+                  nextCol
+                    ? `<button
+                        onclick="moveTask('${task.id}', '${nextCol}')"
+                        title="Move right to ${nextCol}"
+                        class="px-2 py-1 rounded-lg text-xs font-medium text-blue-600 hover:bg-blue-50 transition cursor-pointer"
+                      >${nextCol === 'Done' ? '✓ Done' : 'Move →'}</button>`
+                    : ''
+                }
+              </div>
+
+              <div class="flex items-center gap-1">
+                <button
+                  onclick="openTaskModal('${task.id}')"
+                  title="Edit task"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 112.828 2.828L11.828 15.828a2 2 0 01-1.414.586H8v-2.414a2 2 0 01.586-1.414z"/></svg>
+                </button>
+                <button
+                  onclick="confirmDeleteTask('${task.id}')"
+                  title="Delete task"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3m-9 0h10"/></svg>
+                </button>
+              </div>
+            </div>
+          `;
+
+          bodyEl.appendChild(card);
+        });
+
+        grid.appendChild(colEl);
+      });
+    }
+
+    // =========================================================================
+    // 5. DRAG AND DROP HANDLERS
+    // =========================================================================
+    function handleDragStart(e, taskId) {
+      draggedTaskId = taskId;
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', taskId);
+      requestAnimationFrame(() => {
+        e.target.classList.add('dragging');
+      });
+    }
+
+    function handleDragEnd(e) {
+      e.target.classList.remove('dragging');
+      document.querySelectorAll('.column-dropzone').forEach(col => col.classList.remove('drag-over'));
+      draggedTaskId = null;
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      e.currentTarget.classList.add('drag-over');
+    }
+
+    function handleDragLeave(e) {
+      if (!e.currentTarget.contains(e.relatedTarget)) {
+        e.currentTarget.classList.remove('drag-over');
+      }
+    }
+
+    function handleDrop(e, targetStatus) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      const taskId = e.dataTransfer.getData('text/plain') || draggedTaskId;
+      if (taskId) {
+        moveTask(taskId, targetStatus);
+      }
+    }
+
+    function moveTask(taskId, newStatus) {
+      const idx = tasks.findIndex(t => t.id === taskId);
+      if (idx === -1 || tasks[idx].status === newStatus) return;
+
+      tasks[idx].status = newStatus;
+      saveTasks();
+      renderBoard();
+      showToast(`Moved to "${newStatus}"`);
+    }
+
+    // =========================================================================
+    // 6. ADD / EDIT / DELETE TASK MODAL LOGIC
+    // =========================================================================
+    function openTaskModal(taskId = null, defaultStatus = 'To Do') {
+      const modal = document.getElementById('taskModal');
+      const form = document.getElementById('taskForm');
+      form.reset();
+
+      if (taskId) {
+        const task = tasks.find(t => t.id === taskId);
+        if (!task) return;
+        document.getElementById('modalTitle').textContent = 'Edit Academic Task';
+        document.getElementById('taskIdInput').value = task.id;
+        document.getElementById('taskTitleInput').value = task.title;
+        document.getElementById('taskCourseInput').value = task.course;
+        document.getElementById('taskStatusInput').value = task.status;
+        document.getElementById('taskDueInput').value = task.due;
+        document.getElementById('taskPriorityInput').value = task.priority;
+        document.getElementById('taskDetailsInput').value = task.details;
+      } else {
+        document.getElementById('modalTitle').textContent = 'Add Academic Task';
+        document.getElementById('taskIdInput').value = '';
+        document.getElementById('taskStatusInput').value = defaultStatus;
+        document.getElementById('taskPriorityInput').value = 'Medium';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('taskTitleInput').focus();
+    }
+
+    function closeTaskModal() {
+      const modal = document.getElementById('taskModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveTaskFromModal(e) {
+      e.preventDefault();
+      const id = document.getElementById('taskIdInput').value;
+      const title = document.getElementById('taskTitleInput').value.trim();
+      const course = document.getElementById('taskCourseInput').value.trim();
+      const status = document.getElementById('taskStatusInput').value;
+      const due = document.getElementById('taskDueInput').value.trim();
+      const priority = document.getElementById('taskPriorityInput').value;
+      const details = document.getElementById('taskDetailsInput').value.trim();
+
+      if (!title || !course) return;
+
+      if (id) {
+        const idx = tasks.findIndex(t => t.id === id);
+        if (idx !== -1) {
+          tasks[idx] = { ...tasks[idx], title, course, status, due, priority, details };
+          showToast('Task updated');
+        }
+      } else {
+        const newTask = {
+          id: 'task-' + Date.now(),
+          title,
+          course,
+          status,
+          due,
+          priority,
+          details
+        };
+        tasks.unshift(newTask);
+        showToast('New task added');
+      }
+
+      saveTasks();
+      renderBoard();
+      closeTaskModal();
+    }
+
+    // Custom Confirmation Dialog (replaces browser confirm)
+    let pendingConfirmCallback = null;
+
+    function openConfirmModal(title, message, btnLabel, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      const btn = document.getElementById('confirmActionBtn');
+      btn.textContent = btnLabel;
+      pendingConfirmCallback = onConfirm;
+
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingConfirmCallback = null;
+    }
+
+    document.getElementById('confirmActionBtn').addEventListener('click', () => {
+      if (typeof pendingConfirmCallback === 'function') {
+        pendingConfirmCallback();
+      }
+      closeConfirmModal();
+    });
+
+    function confirmDeleteTask(taskId) {
+      const task = tasks.find(t => t.id === taskId);
+      if (!task) return;
+      openConfirmModal(
+        'Delete Task?',
+        `Remove "${task.title}" from your board?`,
+        'Delete',
+        () => {
+          tasks = tasks.filter(t => t.id !== taskId);
+          saveTasks();
+          renderBoard();
+          showToast('Task deleted');
+        }
+      );
+    }
+
+    function openResetConfirm() {
+      openConfirmModal(
+        'Reset Board to Default Tasks?',
+        'This will restore all 10 original Bar-Ilan University tasks and overwrite any custom edits.',
+        'Reset Board',
+        () => {
+          tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+          saveTasks();
+          renderBoard();
+          showToast('Board restored to default BIU tasks');
+        }
+      );
+    }
+
+    // =========================================================================
+    // 7. JSON / CSV EXPORT & IMPORT
+    // =========================================================================
+    function toggleDataMenu() {
+      document.getElementById('dataMenuDropdown').classList.toggle('hidden');
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('dataMenuWrapper');
+      const dropdown = document.getElementById('dataMenuDropdown');
+      if (wrapper && !wrapper.contains(e.target)) {
+        dropdown.classList.add('hidden');
+      }
+    });
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportJSON() {
+      const payload = {
+        student: 'Shy Alon',
+        university: 'Bar-Ilan University',
+        exportedAt: new Date().toISOString(),
+        tasks
+      };
+      downloadFile(JSON.stringify(payload, null, 2), 'biu_academic_kanban.json', 'application/json');
+      showToast('Exported JSON backup');
+    }
+
+    function exportCSV() {
+      const headers = ['id', 'status', 'course', 'title', 'due', 'priority', 'details'];
+      const escapeCSV = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const rows = [
+        headers.join(','),
+        ...tasks.map(t => headers.map(h => escapeCSV(t[h])).join(','))
+      ];
+      // Add UTF-8 BOM so Hebrew text renders cleanly in Excel
+      const csvContent = '\uFEFF' + rows.join('\n');
+      downloadFile(csvContent, 'biu_academic_kanban.csv', 'text/csv;charset=utf-8;');
+      showToast('Exported CSV spreadsheet');
+    }
+
+    function parseCSVLine(line) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const char = line[i];
+        if (char === '"' && line[i + 1] === '"') {
+          current += '"';
+          i++;
+        } else if (char === '"') {
+          inQuotes = !inQuotes;
+        } else if (char === ',' && !inQuotes) {
+          result.push(current);
+          current = '';
+        } else {
+          current += char;
+        }
+      }
+      result.push(current);
+      return result;
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const text = e.target.result;
+          let importedTasks = [];
+
+          if (file.name.toLowerCase().endsWith('.json')) {
+            const parsed = JSON.parse(text);
+            importedTasks = Array.isArray(parsed) ? parsed : parsed.tasks;
+          } else if (file.name.toLowerCase().endsWith('.csv')) {
+            const cleanText = text.replace(/^\uFEFF/, '');
+            const lines = cleanText.split(/\r?\n/).filter(l => l.trim());
+            if (lines.length < 2) throw new Error('CSV file has no data rows.');
+            const headers = parseCSVLine(lines[0]).map(h => h.trim().toLowerCase());
+
+            for (let i = 1; i < lines.length; i++) {
+              const vals = parseCSVLine(lines[i]);
+              const obj = {};
+              headers.forEach((h, idx) => {
+                obj[h] = vals[idx] ?? '';
+              });
+              importedTasks.push({
+                id: obj.id || 'task-' + Date.now() + '-' + i,
+                status: COLUMNS.some(c => c.id === obj.status) ? obj.status : 'To Do',
+                course: obj.course || 'General',
+                title: obj.title || 'Untitled Task',
+                due: obj.due || '',
+                priority: ['High', 'Medium', 'Low'].includes(obj.priority) ? obj.priority : 'Medium',
+                details: obj.details || ''
+              });
+            }
+          }
+
+          if (!Array.isArray(importedTasks) || importedTasks.length === 0) {
+            throw new Error('No valid tasks found in file.');
+          }
+
+          tasks = importedTasks;
+          saveTasks();
+          renderBoard();
+          showToast(`Imported ${tasks.length} tasks successfully`);
+        } catch (err) {
+          showToast(`Import failed: ${err.message}`, 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 8. TOAST NOTIFICATIONS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors =
+        type === 'error'
+          ? 'bg-rose-900 text-white border-rose-700'
+          : 'bg-slate-900 text-white border-slate-700';
+
+      toast.className = `px-4 py-2.5 rounded-xl shadow-lg border text-xs font-medium flex items-center gap-2 transition-all duration-300 ${colors}`;
+      toast.innerHTML = `<span>${type === 'error' ? '⚠️' : '✓'}</span><span>${escapeHTML(message)}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeTaskModal();
+        closeConfirmModal();
+        document.getElementById('dataMenuDropdown').classList.add('hidden');
+      }
+    });
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadTasks();
+      renderBoard();
+    });
+  </script>
+</body>
+</html>
